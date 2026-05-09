@@ -1,6 +1,6 @@
 # Artifact Spec
 
-Triggered when the consultant sends "dashboard" (or equivalent) after receiving the audit.
+The artifact is produced automatically at the end of every completed audit — as part of the same response as the Signal Map, Score table, and Action Plan. Do not wait for a trigger.
 
 Do not invoke any external design skill, frontend methodology, or plugin to build this. The complete template is in `reference/artifact.jsx` — open it, copy the entire file, and replace only the `const AUDIT = { ... }` block with real client data. Output the complete file as a React artifact. No prose before or after it.
 
@@ -59,7 +59,7 @@ const AUDIT = {
 
 **`flagNote`** — set on any dimension where evidence was missing or the audit tool may have produced a false negative. Example: *"Structured Data score unverified — audit tool converts HTML to markdown, stripping JSON-LD. Verify with raw page source or Rich Results Test before presenting."* Set `null` when the dimension was scored from confirmed evidence.
 
-**`glossaryTerms`** — valid keys are listed in the GLOSSARY object inside `reference/artifact.jsx`. Select only terms that appear in the Signal Map paragraphs or Action Plan. The artifact embeds all definitions as static data — no definitions are needed here, only the keys.
+**`glossaryTerms`** — valid keys are listed in the GLOSSARY object inside `reference/artifact.jsx`. Select only terms that appear in the Signal Map paragraphs or Action Plan. The artifact embeds all definitions as static data — no definitions are needed here, only the keys. Valid keys: `"AEO"`, `"GEO"`, `"RAG"`, `"SOM"`, `"JSON-LD"`, `"sameAs"`, `"OAI-SearchBot"`, `"Entity Authority"`, `"Source Diversity Threshold"`, `"Citation Halo Effect"`, `"Structured Data"`, `"Citability"`, `"Crawl Signal Clarity"`, `"Content Freshness"`, `"NAP Consistency"`, `"Knowledge Graph"`, `"llms.txt"`, `"llms-full.txt"`, `"Feed Engineering"`, `"Dive Deeper"`.
 
 ---
 

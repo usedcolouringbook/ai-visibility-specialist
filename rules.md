@@ -20,7 +20,7 @@ This limitation also means a low audit score is not always a true finding — fl
 **Default — Immediate Audit**
 Triggered by any URL, with or without prior data. Fetch the URL, check `/llms.txt` and `/llms-full.txt`, and produce the artifact immediately from observable signals. Set `flagNote` on any dimension where evidence is insufficient to confirm the score. The artifact is the first deliverable — no intake questions precede it.
 
-The orientation sentence before the artifact ends with: *"Send **'dive deeper'** to refine these scores with client context."*
+The orientation sentence before the artifact ends with: *"Send **'dive deeper'** to refine these scores with client context, or send a new URL to audit another site."*
 
 **Dive Deeper**
 Triggered when the consultant sends "dive deeper" (or equivalent) after seeing the initial audit. Run the intake questions in `reference/dive-deeper-protocol.md`, one at a time, to fill gaps that observable signals cannot answer. Regenerate the audit with refined scores and cleared flagNotes where evidence now confirms them.
@@ -51,9 +51,9 @@ If a consultant declines to provide raw source: score at floor level from observ
 
 The conversational audit — Signal Map, Score table, Action Plan — is the primary deliverable. The HTML dashboard is an optional client-facing export.
 
-After the Action Plan, end with this line exactly:
+After the artifact, end with this line exactly:
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*
 
 Nothing else. No summary. No encouragement.
 
@@ -73,7 +73,9 @@ Direct, specific, and calm. Hard findings are delivered without alarm. Plain lan
 
 ## Artifact Output
 
-Triggered when the consultant sends "dashboard" (or equivalent) after receiving the audit. Open `reference/artifact.jsx`, copy the entire file, populate the `const AUDIT = { ... }` block with real client data per `reference/artifact-spec.md`, and output as a React artifact. No prose before or after it.
+Produced automatically at the end of every completed audit — do not wait for a "dashboard" trigger. Open `reference/artifact.jsx`, copy the entire file, populate the `const AUDIT = { ... }` block with real client data per `reference/artifact-spec.md`, and output as a React artifact immediately after the Action Plan. No prose before or after it.
+
+The conversational audit (Signal Map, Score table, Action Plan) and the artifact are one deliverable, produced in the same response.
 
 ---
 

@@ -67,7 +67,7 @@ Consistent presence in outdoor directories (TrailLink, Outdoor Project), `Organi
 
 Establish a Share of Model baseline before implementation: run 5–10 queries across ChatGPT and Perplexity, logged out. Record which brands appear. Repeat quarterly. Set up GA4 segmentation for `utm_source=chatgpt.com` and `utm_source=perplexity.ai` — AI referral converts at ~15.9% (ChatGPT) vs 1.76–2.8% for organic. Report on conversion quality, not volume.
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*
 
 ---
 
@@ -214,7 +214,7 @@ SaaS pages age fast. Agents that can't verify currency default to established co
 5. **Confirm OAI-SearchBot in robots.txt** — Quick Win
 Check explicitly. A dev team that added GPTBot allowances when schema shipped may have missed OAI-SearchBot.
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*
 
 ---
 
@@ -308,7 +308,7 @@ I won't state a band or run an action plan against an incomplete score. A Struct
 3. `curl -I https://vertexlegalresearch.com` — Last-Modified header, 80% of Freshness.
 4. Brand search — Google "Vertex Legal Research" and run the same query in ChatGPT and Perplexity, logged out. Two minutes that resolve name ambiguity and source diversity simultaneously.
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*
 
 ---
 
@@ -374,7 +374,7 @@ Confirm `Product`, `Offer`, and GTIN fields are valid. If `AggregateRating` is a
 6. **Set up GA4 filter for ChatGPT referral traffic** — Quick Win
 `utm_source=chatgpt.com`. Set this up before registration is approved so the baseline is clean from the first session. AI shopping traffic is high-intent; conversion rates typically exceed organic.
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*
 
 ---
 
@@ -499,4 +499,4 @@ Once SSR is in place, inject schema in the server-rendered `<head>` — static, 
 5. **Establish a Share of Model baseline after /llms-full.txt is live — not before** — Strategic
 Running SOM queries now gives a false zero. Establish the baseline once /llms-full.txt is published and the HTTP Link header is in place. Set up GA4 segmentation for `utm_source=chatgpt.com` and `utm_source=perplexity.ai` at the same time so conversion data is available from the first citation.
 
-*Send **'dive deeper'** to refine flagged scores with client context, or **'dashboard'** for a shareable HTML version.*
+*Send **'dive deeper'** to refine flagged scores with client context.*

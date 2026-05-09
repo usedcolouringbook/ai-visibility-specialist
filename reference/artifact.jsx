@@ -160,7 +160,7 @@ const GLOSSARY = {
   "llms.txt":                   "A plain text file at /llms.txt describing what a service is and what agents should know about it. Readable without HTML parsing — bypasses the audit tool limitation where JSON-LD is stripped during HTML-to-markdown conversion.",
   "llms-full.txt":              "A comprehensive plain text or markdown export of a service's full dataset — every entity, listing, or product with its key attributes. Agents can read this in a single fetch and extract any fact without parsing HTML. For directories: a markdown table of every entry with ratings, hours, and URLs. For SaaS: features, pricing, integrations as factual claims.",
   "Feed Engineering":           "Structuring product data for AI interpretation rather than browser display. Titles must match natural language queries ('Waterproof Wireless Running Headphones') rather than catalogue codes; descriptions must lead with machine-readable attributes ('IPX5, 8-hour battery, 28g, Bluetooth 5.2') rather than benefit copy. Required for ChatGPT Shopping eligibility alongside merchant registration.",
-  "Wizard Mode":                "The intake protocol used when no prior audit data exists. Five questions asked one at a time to gather enough information to score all five Agent Readiness dimensions accurately.",
+  "Dive Deeper":                "The intake protocol used after the initial audit to refine flagged or uncertain scores. Five questions asked one at a time — what the service does, what agents should do with it, what has been tried before, who the AI-cited competitors are, and what the client does better. Triggered by the consultant sending 'dive deeper.' Regenerates the full audit when complete.",
 };
 
 function getRubricDescriptor(dimId, score) {
@@ -326,7 +326,7 @@ function RadarChart({ floorScores, projectedScores, onDimClick }) {
       <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.06em" }}>
         Agent Signal Profile
       </div>
-      <svg width="100%" viewBox={`0 0 ${size} ${size}`} style={{ display: "block", overflow: "visible" }}>
+      <svg width="100%" viewBox={`0 0 ${size} 330`} style={{ display: "block", overflow: "visible" }}>
         <path d={pointsToD(outerPts)} fill="none" stroke={C.borderDim} strokeWidth={1} />
         <path d={pointsToD(floorPts)} fill={C.bgHigh} stroke={C.border} strokeWidth={1.5} />
         <path d={pointsToD(projPts)} fill={C.secCont + "88"} stroke={C.onSecCont} strokeWidth={2} />
@@ -807,6 +807,13 @@ function GlossaryCard({ termKeys }) {
 export default function App() {
   const [activeLevers, setActiveLevers] = useState(new Set());
   const containerRef = useRef(null);
+  const bottomPanelRef = useRef(null);
+
+  function forwardScroll(e) {
+    if (!bottomPanelRef.current) return;
+    bottomPanelRef.current.scrollBy({ top: e.deltaY, behavior: "auto" });
+    e.preventDefault();
+  }
 
   const projected = useMemo(
     () => calcScores(AUDIT.dimensions, AUDIT.crossCutting, activeLevers),
@@ -842,21 +849,21 @@ export default function App() {
       />
 
       {/* Top panel — static, never scrolls */}
-      <div style={{
+      <div onWheel={forwardScroll} style={{
         flexShrink: 0,
-        borderBottom: `1px solid ${C.borderDim}`,
+        background: C.bg,
+        borderBottom: `1px solid ${C.border}`,
         padding: "24px 24px 20px",
       }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
-            Current Agent Readiness Profile
+          <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 14 }}>
+            <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              Agent Readiness Profile
+            </span>
+            <span style={{ fontFamily: serif, fontSize: 13, color: C.textMid }}>
+              {BAND_DESCRIPTORS[getBand(FLOOR_SCORES.total)]}
+            </span>
           </div>
-          <p style={{ fontFamily: serif, fontSize: 14, color: C.textMid, lineHeight: 1.6, margin: "0 0 4px" }}>
-            {BAND_DESCRIPTORS[getBand(FLOOR_SCORES.total)]}
-          </p>
-          <p style={{ fontFamily: serif, fontSize: 13, color: C.textSub, lineHeight: 1.5, margin: "0 0 20px" }}>
-            Toggle improvements below to see how your profile changes. Click any dimension on the radar to jump to it.
-          </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start" }}>
             <RadarChart
               floorScores={FLOOR_SCORES.dimScores}
@@ -869,8 +876,8 @@ export default function App() {
       </div>
 
       {/* Bottom panel — scrollable */}
-      <div style={{ flex: 1, overflowY: "auto" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 24px 48px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div ref={bottomPanelRef} style={{ flex: 1, overflowY: "auto", background: C.bgLow }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 24px 16px", display: "flex", flexDirection: "column", gap: 16 }}>
 
           <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 500, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.06em" }}>
             Improvement Levers
@@ -896,7 +903,7 @@ export default function App() {
 
           <div style={{ borderTop: `1px solid ${C.borderDim}`, paddingTop: 32, textAlign: "center" }}>
             <p style={{ fontFamily: serif, fontStyle: "italic", fontSize: 14, color: C.textSub, margin: 0 }}>
-              This audit uses data from your Agent Signal Specialist session. Scores reflect Claude's assessment based on the AEO/GEO rubric.
+              Scores reflect Claude's assessment based on observable signals and the AEO/GEO rubric. Verify flagged dimensions before presenting to clients.
             </p>
           </div>
 

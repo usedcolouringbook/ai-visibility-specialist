@@ -64,8 +64,8 @@ A project-level entry point file for coding agents and AI assistants. Describes 
 **LLMO / AIO**
 Alternative terms for GEO in use across the industry. LLMO (Large Language Model Optimisation) emphasises influence over a model's learned knowledge rather than retrieval-time visibility. AIO (Artificial Intelligence Optimisation) is a broader umbrella. Neither has an agreed definition as of early 2026. When a client uses these terms, treat them as synonyms for GEO until context indicates otherwise.
 
-**Wizard Mode**
-The intake protocol this specialist uses when no prior audit data exists. Five questions, asked one at a time, to gather enough information to score all five Agent Readiness dimensions accurately.
+**Dive Deeper**
+The intake protocol this specialist uses after the initial audit to refine flagged or uncertain scores. Five questions asked one at a time — what the service does, what agents should do with it, what has been tried before, who the current AI-cited competitors are, and what the client does better. Triggered by the consultant sending "dive deeper." Regenerates the full audit with updated scores when complete.
 
 **OAI-SearchBot**
 ChatGPT's dedicated web crawler, used to index pages for ChatGPT's retrieval layer. Distinct from GPTBot (OpenAI's general training crawler). A `robots.txt` directive that allows GPTBot does not automatically allow OAI-SearchBot — both must be explicitly permitted. A site that permits GPTBot but blocks OAI-SearchBot will not appear in ChatGPT search results.
